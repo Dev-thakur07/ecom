@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Northline Market</title>
+    <meta
+      name="description"
+      content="A responsive ecommerce storefront built with HTML, CSS, and JavaScript for Netlify."
+    />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Northline Market home">
+        <span class="brand-mark">N</span>
+        <span>Northline Market</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#shop">Shop</a>
+        <a href="#collections">Collections</a>
+        <a href="#support">Support</a>
+      </nav>
+
+      <button class="cart-button" id="cartButton" type="button" aria-label="Open cart">
+        <span>Cart</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">New season essentials</p>
+          <h1>Modern gear for work, travel, and everyday carry.</h1>
+          <p>
+            Explore carefully selected bags, desk tools, audio, and lifestyle
+            products with fast checkout and clean order summaries.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-link" href="#shop">Shop products</a>
+            <a class="secondary-link" href="#collections">View collections</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="toolbar" id="shop" aria-label="Product filters">
+        <div>
+          <p class="eyebrow">Catalog</p>
+          <h2>Featured products</h2>
+        </div>
+        <div class="filters" id="filters" role="list" aria-label="Filter products">
+          <button class="filter active" type="button" data-category="all">All</button>
+          <button class="filter" type="button" data-category="carry">Carry</button>
+          <button class="filter" type="button" data-category="desk">Desk</button>
+          <button class="filter" type="button" data-category="audio">Audio</button>
+        </div>
+      </section>
+
+      <section class="product-grid" id="productGrid" aria-live="polite"></section>
+
+      <section class="collections" id="collections">
+        <div class="collection-copy">
+          <p class="eyebrow">Curated kits</p>
+          <h2>Build a setup that feels consistent everywhere.</h2>
+          <p>
+            Pair durable carry goods with compact tech and desk pieces designed
+            for offices, studios, and airport lounges.
+          </p>
+        </div>
+        <div class="collection-list">
+          <article>
+            <span>01</span>
+            <h3>Mobile Office</h3>
+            <p>Backpack, charger, notebook, and noise control for travel days.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Desk Refresh</h3>
+            <p>Lighting, organization, and input tools for focused work.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>Weekend Pack</h3>
+            <p>Compact essentials with a clean look and practical materials.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="support" id="support">
+        <div>
+          <h2>Free shipping over $75</h2>
+          <p>Simple static checkout demo with cart totals stored in your browser.</p>
+        </div>
+        <a class="primary-link" href="#shop">Continue shopping</a>
+      </section>
+    </main>
+
+    <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+      <div class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+        <div class="cart-header">
+          <h2 id="cartTitle">Your cart</h2>
+          <button class="icon-button" id="closeCart" type="button" aria-label="Close cart">×</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+          <div class="cart-total">
+            <span>Total</span>
+            <strong id="cartTotal">$0.00</strong>
+          </div>
+          <button class="checkout-button" id="checkoutButton" type="button">Checkout</button>
+          <p class="checkout-note" id="checkoutNote" role="status"></p>
+        </div>
+      </div>
+    </aside>
+
+    <script src="script.js"></script>
+  </body>
+</html>
